@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { buildGeneralWhatsAppUrl, cx } from "../lib/coffeeStore";
+import { buildGeneralWhatsAppUrl } from "../lib/coffeeStore";
 import { trackWhatsappClick } from "../lib/analytics";
 import Seo from "../components/Seo";
 import DcrLogo from "../components/DcrLogo";
@@ -33,18 +33,19 @@ function CoffeeDrip() {
   );
 }
 
+const PARTICLE_DOTS = Array.from({ length: 18 }, (_, index) => ({
+  x: (index * 37) % 100,
+  y: (index * 61) % 100,
+  size: (index % 2) + 1,
+  delay: (index % 4) * 0.8,
+  dur: 4 + (index % 3),
+}));
+
 // Particle dots
 function Particles() {
-  const dots = Array.from({ length: 18 }, (_, i) => ({
-    x: Math.random() * 100,
-    y: Math.random() * 100,
-    size: Math.random() * 2 + 1,
-    delay: Math.random() * 4,
-    dur: Math.random() * 3 + 4,
-  }));
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden">
-      {dots.map((d, i) => (
+      {PARTICLE_DOTS.map((d, i) => (
         <div key={i}
           className="absolute rounded-full bg-accent"
           style={{

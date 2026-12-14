@@ -20,21 +20,23 @@ export default function Toast({ message = "" }) {
   const [display, setDisplay]   = useState("");
   const hideTimer = useRef(null);
   const showTimer = useRef(null);
+  const displayTimer = useRef(null);
 
   useEffect(() => {
     clearTimeout(hideTimer.current);
     clearTimeout(showTimer.current);
+    clearTimeout(displayTimer.current);
 
     if (message) {
-      setDisplay(message);
+      displayTimer.current = setTimeout(() => setDisplay(message), 0);
       // micro-delay so CSS transition fires after mount
       showTimer.current = setTimeout(() => setVisible(true), 16);
     } else {
-      setVisible(false);
+      showTimer.current = setTimeout(() => setVisible(false), 0);
       // keep text visible during exit animation
       hideTimer.current = setTimeout(() => setDisplay(""), 340);
     }
-    return () => { clearTimeout(hideTimer.current); clearTimeout(showTimer.current); };
+    return () => { clearTimeout(hideTimer.current); clearTimeout(showTimer.current); clearTimeout(displayTimer.current); };
   }, [message]);
 
   if (!display) return null;

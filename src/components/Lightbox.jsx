@@ -9,55 +9,34 @@
  *   - Keyboard arrow navigation
  *
  * Usage (single image):
- *   import { useLightbox, Lightbox } from "./components/Lightbox";
+ *   import { Lightbox } from "./components/Lightbox";
  *
- *   const { open, lightboxProps } = useLightbox([{ src: img, alt: bean.name }]);
+ *   Manage the selected index and visibility in the consuming page.
  *
  *   <button onClick={() => open(0)}><img src={img} /></button>
  *   <Lightbox {...lightboxProps} />
  *
  * Usage (gallery):
  *   const images = beans.map(b => ({ src: b.image, alt: b.name }));
- *   const { open, lightboxProps } = useLightbox(images);
+ *   Pass gallery controls through props.
  *
  *   {beans.map((b,i) => <button onClick={() => open(i)}><img src={b.image} /></button>)}
  *   <Lightbox {...lightboxProps} />
  */
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, X, ZoomIn } from "lucide-react";
-export function useLightbox(images = []) {
-  const [index,  setIndex]  = useState(null); // null = closed
-  const [visible, setVisible] = useState(false);
-
-  function open(i = 0)  {
-    setIndex(i);
-    setVisible(true);
-  }
-  function close() {
-    setVisible(false);
-    // slight delay so close animation plays
-    setTimeout(() => setIndex(null), 280);
-  }
-  function prev() { setIndex(i => (i <= 0 ? images.length - 1 : i - 1)); }
-  function next() { setIndex(i => (i >= images.length - 1 ? 0 : i + 1)); }
-
-  return {
-    open,
-    lightboxProps: { images, index, visible, onClose: close, onPrev: prev, onNext: next },
-  };
-}
-export function Lightbox({ images = [], index, visible, onClose, onPrev, onNext }) {
+export function Lightbox({ images = [], index, visible, onClose, onPrev, onNext, onSelect }) {
   const overlayRef  = useRef(null);
   const touchStart  = useRef(null);
-  const [loaded, setLoaded] = useState(false);
-  const [zoom, setZoom]     = useState(1);    // 1 = normal, 2 = zoomed in
+  const [loadedSrc, setLoadedSrc] = useState("");
+  const [zoomedSrc, setZoomedSrc] = useState("");
 
   const image = index !== null ? images[index] : null;
   const hasMultiple = images.length > 1;
 
-  // Reset loaded + zoom state when image changes
-  useEffect(() => { setLoaded(false); setZoom(1); }, [index]);
+  const loaded = Boolean(image?.src) && loadedSrc === image.src;
+  const zoom = image?.src && zoomedSrc === image.src ? 2.2 : 1;
 
   // Keyboard navigation
   useEffect(() => {
@@ -95,7 +74,9 @@ export function Lightbox({ images = [], index, visible, onClose, onPrev, onNext 
   function handleOverlayClick(e) {
     if (e.target === overlayRef.current) onClose();
   }
-  function toggleZoom() { setZoom(z => z === 1 ? 2.2 : 1); }
+  function toggleZoom() {
+    setZoomedSrc((current) => current === image?.src ? "" : image?.src || "");
+  }
 
   if (index === null) return null;
 
@@ -188,7 +169,7 @@ export function Lightbox({ images = [], index, visible, onClose, onPrev, onNext 
                 key={image.src}
                 src={image.src}
                 alt={image.alt || ""}
-                onLoad={() => setLoaded(true)}
+                onLoad={() => setLoadedSrc(image.src)}
                 onClick={e => e.stopPropagation()}
                 className="max-h-full max-w-full rounded-[8px] object-contain shadow-[0_32px_80px_rgba(0,0,0,0.7)]"
                 style={{
@@ -215,7 +196,7 @@ export function Lightbox({ images = [], index, visible, onClose, onPrev, onNext 
                   <button
                     key={i}
                     type="button"
-                    onClick={e => { e.stopPropagation(); /* jump to */ onPrev(); /* hack: just use index setter */ }}
+                    onClick={e => { e.stopPropagation(); onSelect?.(i); }}
                     className={`h-1.5 rounded-full transition-all duration-300 ${
                       i === index ? "w-5 bg-[#c8922a]" : "w-1.5 bg-white/20"
                     }`}

@@ -31,6 +31,7 @@ export function PageTransition({ children, locationKey }) {
   const [phase, setPhase]                     = useState("idle"); // idle | exiting | entering
   const prevKey                               = useRef(locationKey);
   const timerRef                              = useRef(null);
+  const frameRef                              = useRef(null);
 
   useEffect(() => {
     if (locationKey === prevKey.current) return;
@@ -39,8 +40,8 @@ export function PageTransition({ children, locationKey }) {
     // Scroll to top on route change
     window.scrollTo({ top: 0, behavior: "instant" });
 
-    // 1. Start exit
-    setPhase("exiting");
+    // 1. Start exit after the current paint.
+    frameRef.current = requestAnimationFrame(() => setPhase("exiting"));
 
     // 2. Swap children, start enter
     clearTimeout(timerRef.current);
@@ -51,11 +52,18 @@ export function PageTransition({ children, locationKey }) {
       // 3. Return to idle
       timerRef.current = setTimeout(() => setPhase("idle"), ENTER_DURATION);
     }, EXIT_DURATION);
+
+    return () => {
+      cancelAnimationFrame(frameRef.current);
+      clearTimeout(timerRef.current);
+    };
   }, [locationKey, children]);
 
   // Keep children fresh when not transitioning
   useEffect(() => {
-    if (phase === "idle") setDisplayChildren(children);
+    if (phase !== "idle") return undefined;
+    const timer = setTimeout(() => setDisplayChildren(children), 0);
+    return () => clearTimeout(timer);
   }, [children, phase]);
 
   const style = {

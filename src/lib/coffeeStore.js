@@ -126,6 +126,239 @@ export const FALLBACK_BEANS = [
     image: "",
     flavorImage: "",
   },
+  {
+    id: "velvet-tiramisu",
+    slug: "velvet-tiramisu",
+    name: "Velvet Tiramisu",
+    category: "Espresso",
+    collection: "Espresso Blend",
+    price: 55,
+    size: "200g",
+    variants: [{ size: "200g", label: "Daily Bag", price: 55 }],
+    notes: ["Hazelnut", "Vanilla", "Chocolate"],
+    tagline: "Smooth, creamy and made for milk coffee.",
+    description:
+      "A smooth and creamy espresso blend with hazelnut sweetness, soft vanilla aroma and a chocolate finish.",
+    roast: "Medium",
+    origin: "Brazil 60% / Honduras 40%",
+    process: "Espresso Blend",
+    variety: "",
+    brewguide: `Buyer Guidance\nBest For: Milk Coffee / Espresso Friendly / Daily Brew\nTaste Style: Creamy / Nutty / Chocolatey / Low Acidity / Full-bodied\nBuy This If: You enjoy creamy, nutty and chocolatey coffee with gentle acidity.\nSkip This If: You prefer bright, floral or fruit-forward coffee.\nConfidence Level: Easy to Enjoy / Crowd Pleaser\nEspresso Use: Espresso Friendly`,
+    featured: true,
+    badge: "New",
+    bestFor: "Milk Coffee / Espresso Friendly / Daily Brew",
+    espressoUse: "Espresso Friendly",
+    wholesaleAvailable: true,
+    sortOrder: 4,
+    active: true,
+    image: "/products/velvet-tiramisu-product-hero.webp",
+    flavorImage: "/products/velvet-tiramisu-product-hero.webp",
+  },
+  {
+    id: "long-balong",
+    slug: "long-balong",
+    name: "Long Balong",
+    category: "Espresso",
+    collection: "Malaysia Coffee",
+    price: 35,
+    size: "100g",
+    variants: [{ size: "100g", label: "Trial Pack", price: 35 }, { size: "200g", label: "Daily Bag", price: 79 }],
+    notes: ["Sarsaparilla", "Salacca", "Vanilla"],
+    tagline: "A distinctive Malaysian coffee with warm sweetness.",
+    description: "A honey-processed Libex coffee from Gerald Bissam in Long Balong, Sarawak.",
+    roast: "Medium",
+    origin: "Sarawak, Malaysia - Gerald Bissam, Long Balong",
+    process: "Honey",
+    variety: "Libex",
+    bestFor: "Espresso Friendly / Milk Coffee / Daily Brew",
+    espressoUse: "Espresso Friendly",
+    menuItem: true,
+    active: true,
+    image: "",
+    flavorImage: "",
+  },
+  {
+    id: "aricha",
+    slug: "aricha",
+    name: "Aricha",
+    category: "Filter",
+    collection: "Ethiopia Coffee",
+    price: 39,
+    size: "100g",
+    variants: [{ size: "100g", label: "Trial Pack", price: 39 }, { size: "200g", label: "Daily Bag", price: 59 }],
+    notes: ["Nectarine", "Orange", "Sugar Cane"],
+    tagline: "Juicy stone fruit and citrus sweetness.",
+    description: "A natural heirloom coffee from Ardent Coffee in Yirgacheffe.",
+    roast: "Light",
+    origin: "Yirgacheffe, Ethiopia - Ardent Coffee",
+    process: "Natural",
+    variety: "Heirloom",
+    bestFor: "Pour Over / Daily Brew",
+    espressoUse: "Possible but bright",
+    menuItem: true,
+    active: true,
+    image: "",
+    flavorImage: "",
+  },
+  {
+    id: "johor-liberica-special-lot",
+    slug: "johor-liberica-special-lot",
+    name: "Johor Liberica Special Lot",
+    category: "Espresso",
+    collection: "Malaysia Coffee",
+    price: 35,
+    size: "100g",
+    variants: [{ size: "100g", label: "Trial Pack", price: 35 }, { size: "200g", label: "Daily Bag", price: 79 }],
+    notes: ["Jackfruit", "Dry Longan", "Candy"],
+    tagline: "A sweet, fruit-led Malaysian Liberica.",
+    description: "A CM natural Liberica from Kluang, Pahol, Johor.",
+    roast: "Medium",
+    origin: "Kluang, Pahol, Johor, Malaysia",
+    process: "CM Natural",
+    variety: "Liberica",
+    bestFor: "Espresso Friendly / Milk Coffee / Daily Brew",
+    espressoUse: "Espresso Friendly",
+    menuItem: true,
+    active: true,
+    image: "",
+    flavorImage: "",
+  },
+  {
+    id: "um-paraiso",
+    slug: "um-paraiso",
+    name: "Um Paraiso",
+    category: "Filter",
+    collection: "Brazil Coffee",
+    price: 39,
+    size: "100g",
+    variants: [{ size: "100g", label: "Trial Pack", price: 39 }, { size: "200g", label: "Daily Bag", price: 59 }],
+    notes: ["Maple Syrup", "Apricot", "Papaya"],
+    tagline: "Round sweetness with ripe stone-fruit character.",
+    description: "A natural Paraiso coffee from Fazendal in Brazil.",
+    roast: "Light",
+    origin: "Brazil - Fazendal",
+    process: "Natural",
+    variety: "Paraiso",
+    bestFor: "Pour Over / Daily Brew",
+    espressoUse: "Possible but bright",
+    menuItem: true,
+    active: true,
+    image: "",
+    flavorImage: "",
+  },
+  {
+    id: "thai1",
+    slug: "thai1",
+    name: "THAI1",
+    category: "Filter",
+    collection: "Asia Coffee",
+    price: 39,
+    size: "100g",
+    variants: [{ size: "100g", label: "Trial Pack", price: 39 }, { size: "200g", label: "Daily Bag", price: 59 }],
+    notes: ["Green Apple", "Lime", "Black Tea"],
+    tagline: "Crisp, tea-like and citrus-bright.",
+    description: "A washed hybrid-variety coffee from Tram Hanh, Lam Dong, Vietnam.",
+    roast: "Light",
+    origin: "Tram Hanh, Lam Dong, Vietnam",
+    process: "Washed",
+    variety: "Ethiopian and Catimor Vietnam hybrid",
+    bestFor: "Pour Over / Daily Brew",
+    espressoUse: "Possible but bright",
+    menuItem: true,
+    active: true,
+    image: "",
+    flavorImage: "",
+  },
+  {
+    id: "chelchele",
+    slug: "chelchele",
+    name: "Chelchele",
+    category: "Filter",
+    collection: "Ethiopia Coffee",
+    price: 39,
+    size: "100g",
+    variants: [{ size: "100g", label: "Trial Pack", price: 39 }, { size: "200g", label: "Daily Bag", price: 59 }],
+    notes: ["Jasmine", "Red Cherry", "Tea Like"],
+    tagline: "Floral and tea-like with red-cherry sweetness.",
+    description: "A washed heirloom coffee from Yirgacheffe, Ethiopia.",
+    roast: "Light",
+    origin: "Yirgacheffe, Ethiopia",
+    process: "Washed",
+    variety: "Heirloom",
+    bestFor: "Pour Over / Daily Brew",
+    menuItem: true,
+    active: true,
+    image: "",
+    flavorImage: "",
+  },
+  {
+    id: "sherry-whisky",
+    slug: "sherry-whisky",
+    name: "Sherry Whisky",
+    category: "Filter",
+    collection: "Experimental Coffee",
+    price: 49,
+    size: "100g",
+    variants: [{ size: "100g", label: "Trial Pack", price: 49 }, { size: "200g", label: "Daily Bag", price: 69 }],
+    notes: ["Honeydew", "Muskmelon", "Vanilla"],
+    tagline: "Melon-led sweetness with a soft vanilla finish.",
+    description: "A low-temperature fermented Caturra from Masaguara, Honduras.",
+    roast: "Light",
+    origin: "Masaguara, Honduras",
+    process: "Low Temperature Fermentation",
+    variety: "Typical Caturra",
+    bestFor: "Pour Over / Limited Release",
+    espressoUse: "Possible but bright",
+    menuItem: true,
+    active: true,
+    image: "",
+    flavorImage: "",
+  },
+  {
+    id: "bugisu-aa",
+    slug: "bugisu-aa",
+    name: "Bugisu AA",
+    category: "Filter",
+    collection: "Africa Coffee",
+    price: 29,
+    size: "100g",
+    variants: [{ size: "100g", label: "Trial Pack", price: 29 }, { size: "200g", label: "Daily Bag", price: 49 }],
+    notes: ["Hazelnut", "Maple Syrup", "Chocolate"],
+    tagline: "Comforting chocolate and maple sweetness.",
+    description: "A washed Bourbon Kent coffee from Uganda.",
+    roast: "Medium Light",
+    origin: "Uganda",
+    process: "Washed",
+    variety: "Bourbon Kent",
+    bestFor: "French Press / Daily Brew / Pour Over",
+    menuItem: true,
+    active: true,
+    image: "",
+    flavorImage: "",
+  },
+  {
+    id: "hambella",
+    slug: "hambella",
+    name: "Hambella",
+    category: "Filter",
+    collection: "Ethiopia Coffee",
+    price: 39,
+    size: "100g",
+    variants: [{ size: "100g", label: "Trial Pack", price: 39 }, { size: "200g", label: "Daily Bag", price: 59 }],
+    notes: ["Rose", "Berry", "Honey"],
+    tagline: "Floral, berry-sweet and honeyed.",
+    description: "A natural 74110 heirloom coffee from Guji Buku Abel, Ethiopia.",
+    roast: "Light",
+    origin: "Guji Buku Abel, Ethiopia",
+    process: "Natural",
+    variety: "Heirloom 74110",
+    bestFor: "Pour Over / Daily Brew",
+    espressoUse: "Possible but bright",
+    menuItem: true,
+    active: true,
+    image: "",
+    flavorImage: "",
+  },
 ];
 
 const STANDARD_PACKAGE_OPTIONS = [
@@ -552,6 +785,7 @@ export function normalizeContentfulImage(asset) {
 }
 
 const FLAVOR_IMAGE_OVERRIDES = {
+  "velvet-tiramisu": "/flavors/velvet-tiramisu.png",
   "alo-sidama-g1-natural-slow-dry": "/flavors/alo-sidama-g1-natural-slow-dry.png",
   "alo-bona-zuria-gute-natural-g1": "/flavors/alo-bona-zuria-gute-natural-g1.png",
   "bensa-arsi-g1": "/flavors/bensa-arsi-g1.png",
@@ -566,6 +800,10 @@ const FLAVOR_IMAGE_OVERRIDES = {
   "meranti-liberica-g1": "/flavors/meranti-liberica-g1.png",
   "paraiso-java": "/flavors/paraiso-java.png",
   "spring-bloom-blend": "/flavors/spring-bloom-blend.png",
+};
+
+const LOCAL_PRODUCT_IMAGE_OVERRIDES = {
+  "velvet-tiramisu": "/products/velvet-tiramisu-product-hero.webp",
 };
 
 export function normalizeSlug(value) {
@@ -585,6 +823,7 @@ export function inferTagline({ name = "", slug = "", category = "", bestFor = ""
   if (key.includes("spring bloom")) return "Floral, silky, and easy to love.";
   if (key.includes("lan chang")) return "Winey fruit with a deeper, expressive finish.";
   if (key.includes("south blend")) return "Comforting chocolate sweetness for milk coffee and daily brewing.";
+  if (key.includes("velvet tiramisu")) return "Smooth, creamy and made for milk coffee.";
 
   if (bestFor) return `Built for ${bestFor.toLowerCase()}.`;
   if (category === "Espresso") return "Espresso Friendly for balanced shots and milk drinks.";
@@ -682,8 +921,8 @@ export function mapContentfulEntries(data) {
       wholesaleAvailable: Boolean(fields.wholesaleAvailable),
       sortOrder: Number(fields.sortOrder || 999),
       active: fields.active !== false,
-      image: normalizeContentfulImage(image2Asset) || normalizeContentfulImage(asset) || FLAVOR_IMAGE_OVERRIDES[slug] || "",
-      flavorImage: normalizeContentfulImage(flavorAsset) || normalizeContentfulImage(image2Asset) || FLAVOR_IMAGE_OVERRIDES[slug] || "",
+      image: normalizeContentfulImage(image2Asset) || normalizeContentfulImage(asset) || LOCAL_PRODUCT_IMAGE_OVERRIDES[slug] || FLAVOR_IMAGE_OVERRIDES[slug] || "",
+      flavorImage: normalizeContentfulImage(flavorAsset) || FLAVOR_IMAGE_OVERRIDES[slug] || normalizeContentfulImage(image2Asset) || LOCAL_PRODUCT_IMAGE_OVERRIDES[slug] || "",
     };
   });
 }
@@ -725,15 +964,19 @@ export async function fetchBeansFromContentful() {
 
   const data = await response.json();
   const mapped = mapContentfulEntries(data)
-    .filter((bean) => bean.active !== false)
-    .sort((a, b) => {
-      const priceDelta = getLowestBeanPrice(a) - getLowestBeanPrice(b);
-      return priceDelta || a.name.localeCompare(b.name);
-    });
+    .filter((bean) => bean.active !== false);
+  const publishedSlugs = new Set(mapped.map((bean) => bean.slug));
+  const menuAdditions = FALLBACK_BEANS.filter(
+    (bean) => bean.menuItem && !publishedSlugs.has(bean.slug),
+  );
+  const availableBeans = [...mapped, ...menuAdditions].sort((a, b) => {
+    const priceDelta = getLowestBeanPrice(a) - getLowestBeanPrice(b);
+    return priceDelta || a.name.localeCompare(b.name);
+  });
 
   return {
-    beans: mapped.length ? mapped : visibleFallbackBeans,
-    warning: mapped.length
+    beans: availableBeans.length ? availableBeans : visibleFallbackBeans,
+    warning: availableBeans.length
       ? ""
       : "Contentful returned no active coffee entries. Showing fallback coffee list.",
   };

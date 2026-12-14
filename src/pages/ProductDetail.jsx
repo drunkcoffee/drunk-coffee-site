@@ -2,7 +2,7 @@ import { ArrowLeft, ChevronLeft, ChevronRight, Instagram, Minus, Plus, ShoppingC
 import BlurImage from "../components/BlurImage";
 import DcrLogo from "../components/DcrLogo";
 import Toast from "../components/Toast";
-import { Lightbox, useLightbox } from "../components/Lightbox";
+import { Lightbox } from "../components/Lightbox";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, useNavigate, useParams } from "react-router-dom";
@@ -82,6 +82,27 @@ function NotePill({ note }) {
       {note}
     </span>
   );
+}
+function useLightbox(images = []) {
+  const [index, setIndex] = useState(null);
+  const [visible, setVisible] = useState(false);
+
+  function open(i = 0) {
+    setIndex(i);
+    setVisible(true);
+  }
+  function close() {
+    setVisible(false);
+    window.setTimeout(() => setIndex(null), 280);
+  }
+  function prev() { setIndex((i) => (i <= 0 ? images.length - 1 : i - 1)); }
+  function next() { setIndex((i) => (i >= images.length - 1 ? 0 : i + 1)); }
+  function select(i) { setIndex(i); }
+
+  return {
+    open,
+    lightboxProps: { images, index, visible, onClose: close, onPrev: prev, onNext: next, onSelect: select },
+  };
 }
 function CartDrawer({ open, onClose, cart, cartCount, cartTotal, onDecrease, onIncrease, onRemove, onClear }) {
   if (!open) return null;
@@ -218,6 +239,7 @@ export default function ProductDetail() {
 
   const bean          = useMemo(() => beans.find(b => b.slug === slug), [beans, slug]);
   const variants      = bean?.variants || [];
+  const firstVariantSize = variants[0]?.size || "";
   const selectedVariant = variants.find((variant) => variant.size === selectedSize) || variants[0];
   const selectedBean  = bean ? selectBeanVariant(bean, selectedVariant) : null;
   const selectedPackageAvailable = isPackageAvailable(selectedBean);
@@ -244,11 +266,17 @@ export default function ProductDetail() {
     : "Specialty coffee from Drunk Coffee Roasters.";
 
   useEffect(() => { if (bean) trackProductView(bean); }, [bean]);
-  useEffect(() => { setSelectedSize(variants[0]?.size || ""); }, [bean?.id]);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setSelectedSize(firstVariantSize), 0);
+    return () => window.clearTimeout(timer);
+  }, [bean?.id, firstVariantSize]);
   useEffect(() => { document.body.style.overflow = cartOpen ? "hidden" : ""; return () => { document.body.style.overflow = ""; }; }, [cartOpen]);
   useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(""), 2200); return () => clearTimeout(t); }, [toast]);
   // reset qty on slug change
-  useEffect(() => { setQty(1); }, [slug]);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setQty(1), 0);
+    return () => window.clearTimeout(timer);
+  }, [slug]);
 
   function handleAdd(target = bean, q = 1) {
     if (!target) return;
@@ -275,11 +303,15 @@ export default function ProductDetail() {
   return (
     <>
       <Seo
-        title={bean ? `${bean.name} - Drunk Coffee Roasters` : "Coffee Detail"}
+        title={bean?.slug === "velvet-tiramisu"
+          ? "Velvet Tiramisu Espresso Blend | Drunk Coffee Roasters"
+          : bean ? `${bean.name} - Drunk Coffee Roasters` : "Coffee Detail"}
         description={productDescription}
         url={bean ? `/coffee/${bean.slug}` : "/"}
         image={detailImage || undefined}
-        imageAlt={bean ? `${bean.name} -Drunk Coffee Roasters` : undefined}
+        imageAlt={bean?.slug === "velvet-tiramisu"
+          ? "Velvet Tiramisu espresso blend by Drunk Coffee Roasters with hazelnut, vanilla and chocolate flavour notes."
+          : bean ? `${bean.name} - Drunk Coffee Roasters` : undefined}
         type="product"
         jsonLd={bean ? {
           "@context": "https://schema.org", "@type": "Product",

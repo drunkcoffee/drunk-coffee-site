@@ -23,7 +23,7 @@
  *   onLoad     -callback when image finishes loading
  */
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 
 const ASPECT_CLASSES = {
   square: "aspect-square",
@@ -47,18 +47,10 @@ export default function BlurImage({
 }) {
   const [loaded,    setLoaded]    = useState(false);
   const [thumbDone, setThumbDone] = useState(false);
-  const imgRef  = useRef(null);
   const thumbRef = useRef(null);
 
   // Derive thumb URL: append ?w=40&q=20 to the original
   const thumb = thumbSrc || (src ? `${src}${src.includes("?") ? "&" : "?"}w=40&q=20&blur=10` : PLACEHOLDER_SVG);
-
-  // If the browser already has the image cached, it fires load before React
-  // sets up the handler. Check synchronously.
-  useEffect(() => {
-    const el = imgRef.current;
-    if (el && el.complete && el.naturalWidth > 0) setLoaded(true);
-  }, [src]);
 
   const wrapperAspect = aspect ? ASPECT_CLASSES[aspect] ?? "" : "";
 
@@ -85,7 +77,6 @@ export default function BlurImage({
 
 
       <img
-        ref={imgRef}
         src={src || PLACEHOLDER_SVG}
         alt={alt}
         loading={priority ? "eager" : "lazy"}
